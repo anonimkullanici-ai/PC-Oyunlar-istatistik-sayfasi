@@ -11,7 +11,7 @@ const TYPES = {
   measured: "Bağımsız ölçüm",
   estimate: "Tahmin"
 };
-const LABELS = { popularity: "Popülerlik", players: "Eşzamanlı oyuncu zirvesi", downloads: "Toplam satış / indirme" };
+const LABELS = { popularity: "Popülerlik", players: "Eşzamanlı oyuncu zirvesi", downloads: "Satış / indirme (ayrı metrikler)" };
 
 const GAMES = [
   { id: "cs2", name: "Counter-Strike 2", dev: "Valve", year: 2023, platforms: ["Steam"], cat: "Nişancı",
