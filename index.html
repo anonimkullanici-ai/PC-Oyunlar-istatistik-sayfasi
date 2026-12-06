@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameScope – PC oyun istatistikleri</title>
+<meta name="description" content="PC mağazalarındaki oyunlar için kaynaklı istatistikler: resmî veri, bağımsız ölçüm ve tahmin ayrı gösterilir.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="./">GameScope</a>
+    <p class="tag">Kaynaklı PC oyun istatistikleri</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Rakam, kaynağıyla birlikte.</h1>
+    <p>Her istatistik ya resmî veri, ya bağımsız ölçüm ya da tahmindir. Bilmediğimizi uydurmayız: veri yoksa <b>“Veri bulunamadı”</b> yazar.</p>
+    <ul class="legend" aria-label="Veri türleri">
+      <li><span class="badge official">Resmî veri</span> Yayıncı veya geliştirici açıklaması</li>
+      <li><span class="badge measured">Bağımsız ölçüm</span> SteamDB gibi üçüncü taraf takip</li>
+      <li><span class="badge estimate">Tahmin</span> Dolaylı hesap, kesin değildir</li>
+    </ul>
+  </section>
+  <section class="controls" aria-label="Filtreler">
+    <label class="f grow"><span>Ara</span><input id="q" type="search" placeholder="Oyun veya geliştirici adı"></label>
+    <label class="f"><span>Platform</span><select id="platform"></select></label>
+    <label class="f"><span>Kategori</span><select id="category"></select></label>
+    <label class="f"><span>Sırala</span>
+      <select id="sort">
+        <option value="name">Ad (A–Z)</option>
+        <option value="players">Oyuncu sayısı</option>
+        <option value="downloads">İndirme / satış</option>
+        <option value="popularity">Popülerlik</option>
+        <option value="year">Çıkış yılı</option>
+      </select>
+    </label>
+  </section>
+  <p id="count" class="count" aria-live="polite"></p>
+  <section id="grid" class="grid"></section>
+  <p id="empty" class="empty" hidden>Eşleşen oyun yok. Aramayı veya filtreleri değiştirin.</p>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p id="meta"></p>
+    <p>Sayılar elle derlenmiştir ve canlı olarak doğrulanmamıştır. Kullanmadan önce her kartın kaynağını kontrol edin. Marka ve oyun adları ilgili sahiplerine aittir.</p>
+  </div>
+</footer>
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" id="close" aria-label="Kapat">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
