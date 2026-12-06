@@ -62,7 +62,7 @@
    - Bilinmeyen alan null kalır ve arayüzde "Veri bulunamadı" görünür. Rakam uydurmayın.
    - Yeni veri eklemek için ilgili oyunun players/downloads/popularity alanını doldurun
      ve META.updated tarihini güncelleyin. */
-const META = { updated: "2026-12-06", note: "Elle derlendi; canlı doğrulama yapılmadı." };
+const META = { updated: "2026-12-06", note: "Resmî satış verileri ve bağımsız Steam ölçümleri kaynaklarıyla birlikte derlendi; canlı veri değildir." };
 const NA = "Veri bulunamadı";
 const TYPES = {
   official: "Resmî veri",
@@ -103,12 +103,12 @@ const GAMES = [
   { id: "r6", name: "Tom Clancy's Rainbow Six Siege", dev: "Ubisoft Montreal", year: 2015, platforms: ["Ubisoft", "Steam"], cat: "Nişancı",
     popularity: null, players: null, downloads: null },
   { id: "gtav", name: "Grand Theft Auto V", dev: "Rockstar North", year: 2013, platforms: ["Rockstar", "Steam", "Epic Games"], cat: "Aksiyon macera",
-    popularity: null, players: null, downloads: null },
+    popularity: null, players: null, downloads: { v: "210+ milyon kopya satışı", n: 210000000, t: "official", src: "Take-Two Interactive · SEC yıllık raporu", url: "https://www.sec.gov/Archives/edgar/data/946581/000162828025036188/ttwo-20250728.htm", d: "2025 mali yılı sonu", scope: "Küresel toplam satış; yalnızca PC veya indirme sayısı değildir." } },
   { id: "rdr2", name: "Red Dead Redemption 2", dev: "Rockstar Games", year: 2018, platforms: ["Rockstar", "Steam", "Epic Games"], cat: "Aksiyon macera",
-    popularity: null, players: null, downloads: null },
+    popularity: null, players: null, downloads: { v: "82+ milyon kopya satışı", n: 82000000, t: "official", src: "Take-Two Interactive · yatırımcı sunumu", url: "https://ir.take2games.com/static-files/98e1567f-07f8-4e07-9444-2cd954cabe57", d: "2025", scope: "Küresel toplam satış; yalnızca PC veya indirme sayısı değildir." } },
   { id: "cp77", name: "Cyberpunk 2077", dev: "CD PROJEKT RED", year: 2020, platforms: ["GOG", "Steam", "Epic Games"], cat: "Aksiyon RPG",
     popularity: null, players: null,
-    downloads: { v: "25+ milyon kopya satışı", n: 25000000, t: "official", src: "CD PROJEKT RED açıklaması", url: "https://www.cyberpunk.net", d: "2023", scope: "Kopya satışıdır; indirme sayısı değildir." } },
+    downloads: { v: "40 milyon kopya satışı", n: 40000000, t: "official", src: "CD PROJEKT RED · 5. yıl dönümü açıklaması", url: "https://www.cdprojekt.com/en/media/news/cyberpunk-2077-celebrates-five-years-since-launch/", d: "3 Temmuz 2026", scope: "Dünya genelindeki toplam kopya satışı; PC indirmesi değildir." } },
   { id: "celeste", name: "Celeste", dev: "Maddy Makes Games", year: 2018, platforms: ["itch.io", "Steam"], cat: "Platform",
     popularity: null, players: null, downloads: null },
 
@@ -143,7 +143,7 @@ const GAMES = [
   { id: "valheim", name: "Valheim", dev: "Iron Gate Studio", year: 2021, platforms: ["Steam"], cat: "Hayatta kalma / Sandbox",
     popularity: null, players: { v: "502.387 (tüm zamanların Steam zirvesi)", n: 502387, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/892970/charts/", d: "6 Aralık 2026 kontrolü" }, downloads: null },
   { id: "terraria", name: "Terraria", dev: "Re-Logic", year: 2011, platforms: ["Steam", "GOG"], cat: "Hayatta kalma / Sandbox",
-    popularity: null, players: { v: "486.918 (tüm zamanların Steam zirvesi)", n: 486918, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/105600/charts/", d: "6 Aralık 2026 kontrolü" }, downloads: null },
+    popularity: null, players: { v: "486.918 (tüm zamanların Steam zirvesi)", n: 486918, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/105600/charts/", d: "6 Aralık 2026 kontrolü" }, downloads: { v: "70 milyon kopya satışı", n: 70000000, t: "official", src: "Re-Logic · 15. yıl dönümü duyurusu", url: "https://forums.terraria.org/index.php?threads/celebrating-15-years-of-terraria.149950/", d: "2026", scope: "PC, konsol ve mobil toplamı; indirme sayısı değildir." } },
   { id: "cod", name: "Call of Duty", dev: "Activision", year: 2022, platforms: ["Steam", "Xbox"], cat: "Nişancı",
     popularity: null, players: { v: "488.897 (tüm zamanların Steam zirvesi; Call of Duty HQ)", n: 488897, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1938090/charts/", d: "6 Aralık 2026 kontrolü" }, downloads: null },
   { id: "silksong", name: "Hollow Knight: Silksong", dev: "Team Cherry", year: 2025, platforms: ["Steam", "GOG"], cat: "Platform",
@@ -167,7 +167,7 @@ const GAMES = [
   { id: "warframe", name: "Warframe", dev: "Digital Extremes", year: 2013, platforms: ["Steam"], cat: "Aksiyon",
     popularity: null, players: null, downloads: null },
   { id: "stardew", name: "Stardew Valley", dev: "ConcernedApe", year: 2016, platforms: ["Steam", "GOG"], cat: "Hayatta kalma / Sandbox",
-    popularity: null, players: { v: "236.614 (tüm zamanların Steam zirvesi)", n: 236614, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/413150/charts/", d: "6 Aralık 2026 kontrolü" }, downloads: null },
+    popularity: null, players: { v: "236.614 (tüm zamanların Steam zirvesi)", n: 236614, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/413150/charts/", d: "6 Aralık 2026 kontrolü" }, downloads: { v: "41 milyon+ kopya satışı", n: 41000000, t: "official", src: "Stardew Valley resmî basın sayfası", url: "https://www.stardewvalley.net/press/", d: "Aralık 2024", scope: "Tüm platformların toplamı; PC için 26 milyon+ olarak ayrıca açıklanmıştır." } },
   { id: "warthunder", name: "War Thunder", dev: "Gaijin Entertainment", year: 2013, platforms: ["Steam"], cat: "Aksiyon",
     popularity: null, players: null, downloads: null },
   { id: "deadlock", name: "Deadlock", dev: "Valve", year: 2024, platforms: ["Steam"], cat: "Nişancı",
@@ -179,7 +179,7 @@ const GAMES = [
   { id: "hades", name: "Hades", dev: "Supergiant Games", year: 2020, platforms: ["Steam", "Epic Games"], cat: "Aksiyon",
     popularity: null, players: null, downloads: null },
   { id: "witcher3", name: "The Witcher 3: Wild Hunt", dev: "CD PROJEKT RED", year: 2015, platforms: ["Steam", "GOG", "Epic Games"], cat: "RPG",
-    popularity: null, players: null, downloads: null }
+    popularity: null, players: null, downloads: { v: "60 milyon+ kopya satışı", n: 60000000, t: "official", src: "CD PROJEKT RED resmî açıklaması", url: "https://www.cdprojekt.com/en/media/news/cd-projekt-wraps-up-the-beginning-of-2025/", d: "Mayıs 2025", scope: "Küresel toplam satış; yalnızca PC veya indirme sayısı değildir." } }
 ];
 
 const PLATFORMS = ["Steam", "Epic Games", "Xbox", "Riot", "Battle.net", "EA", "Ubisoft", "Rockstar", "GOG", "itch.io"];
