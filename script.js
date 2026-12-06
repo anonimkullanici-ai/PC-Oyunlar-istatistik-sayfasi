@@ -11,16 +11,16 @@ const TYPES = {
   measured: "Bağımsız ölçüm",
   estimate: "Tahmin"
 };
-const LABELS = { popularity: "Popülerlik", players: "Oyuncu sayısı", downloads: "İndirme / satış" };
+const LABELS = { popularity: "Popülerlik", players: "Eşzamanlı oyuncu zirvesi", downloads: "Toplam satış / indirme" };
 
 const GAMES = [
   { id: "cs2", name: "Counter-Strike 2", dev: "Valve", year: 2023, platforms: ["Steam"], cat: "Nişancı",
     popularity: null,
-    players: { v: "Yaklaşık 1,8 milyon (Steam eşzamanlı oyuncu zirvesi)", n: 1800000, t: "measured", src: "SteamDB", url: "https://steamdb.info/app/730/charts/", d: "2025" },
+    players: { v: "Yaklaşık 1,8 milyon (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 1800000, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/730/charts/", d: "2025 zirvesi" },
     downloads: null },
   { id: "bg3", name: "Baldur's Gate 3", dev: "Larian Studios", year: 2023, platforms: ["Steam", "GOG"], cat: "RPG",
     popularity: null,
-    players: { v: "875.343 (Steam eşzamanlı oyuncu zirvesi)", n: 875343, t: "measured", src: "SteamDB", url: "https://steamdb.info/app/1086940/charts/", d: "Ağustos 2023" },
+    players: { v: "875.343 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 875343, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1086940/charts/", d: "Ağustos 2023" },
     downloads: null },
   { id: "elden", name: "Elden Ring", dev: "FromSoftware", year: 2022, platforms: ["Steam"], cat: "Aksiyon RPG",
     popularity: null, players: null,
