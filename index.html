@@ -63,7 +63,7 @@
    - Bilinmeyen alan null kalır ve arayüzde "Veri bulunamadı" görünür. Rakam uydurmayın.
    - Yeni veri eklemek için ilgili oyunun players/sales/downloads/popularity alanını doldurun
      ve META.updated tarihini güncelleyin. */
-const META = { updated: "2026-12-06", note: "Mevcut oyunların Steam anlık oyuncu sayıları ve SteamDB tüm zamanların zirveleri güncellendi. Satış rakamları resmî açıklamalarla yenilendi; indirme sayıları doğrulanabilir kaynak bulunmadığında boş bırakıldı. Veriler canlı güncellenmez." };
+const META = { updated: "2026-12-06", note: "Oyun listesi 100 oyuna çıkarıldı. Yeni eklenen oyunların istatistikleri doğrulanmış kaynak bulunana kadar boş bırakıldı. Veriler canlı güncellenmez." };
 const NA = "Veri bulunamadı";
 const TYPES = {
   official: "Resmî veri",
@@ -206,7 +206,31 @@ const GAMES = [
   { id: "fc26", name: "EA SPORTS FC 26", dev: "EA Vancouver", year: 2025, platforms: ["Steam"], cat: "Spor", popularity: { v: "24,328 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 24328, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026", scope: "Anlık Steam oyuncu sayısıdır; tüm platformları veya aylık oyuncuları kapsamaz." }, players: null, sales: null },
   { id: "subnautica2", name: "Subnautica 2", dev: "Unknown Worlds Entertainment", year: 2026, platforms: ["Steam"], cat: "Hayatta kalma", popularity: { v: "24,317 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 24317, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026", scope: "Anlık Steam oyuncu sayısıdır; tüm platformları veya aylık oyuncuları kapsamaz." }, players: null, sales: null },
   { id: "nightreign", name: "ELDEN RING NIGHTREIGN", dev: "FromSoftware", year: 2025, platforms: ["Steam"], cat: "Aksiyon RPG", popularity: { v: "24,265 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 24265, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026", scope: "Anlık Steam oyuncu sayısıdır; tüm platformları veya aylık oyuncuları kapsamaz." }, players: null, sales: null },
-  { id: "deeprock", name: "Deep Rock Galactic", dev: "Ghost Ship Games", year: 2020, platforms: ["Steam"], cat: "Aksiyon", popularity: { v: "23,638 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 23638, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026", scope: "Anlık Steam oyuncu sayısıdır; tüm platformları veya aylık oyuncuları kapsamaz." }, players: null, sales: null }
+  { id: "deeprock", name: "Deep Rock Galactic", dev: "Ghost Ship Games", year: 2020, platforms: ["Steam"], cat: "Aksiyon", popularity: { v: "23,638 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 23638, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026", scope: "Anlık Steam oyuncu sayısıdır; tüm platformları veya aylık oyuncuları kapsamaz." }, players: null, sales: null },
+  { id: "tarkov", name: "Escape from Tarkov", dev: "Battlestate Games", year: 2017, platforms: ["Battlestate Games"], cat: "Nişancı", popularity: null, players: null, sales: null },
+  { id: "genshin", name: "Genshin Impact", dev: "HoYoverse", year: 2020, platforms: ["HoYoverse","Epic Games"], cat: "Aksiyon RPG", popularity: null, players: null, sales: null },
+  { id: "hsr", name: "Honkai: Star Rail", dev: "HoYoverse", year: 2023, platforms: ["HoYoverse","Epic Games"], cat: "RPG", popularity: null, players: null, sales: null },
+  { id: "wuwa", name: "Wuthering Waves", dev: "Kuro Games", year: 2024, platforms: ["Kuro Games","Epic Games"], cat: "Aksiyon RPG", popularity: null, players: null, sales: null },
+  { id: "destiny2", name: "Destiny 2", dev: "Bungie", year: 2017, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null },
+  { id: "ffxiv", name: "Final Fantasy XIV", dev: "Square Enix", year: 2013, platforms: ["Steam"], cat: "MMORPG", popularity: null, players: null, sales: null },
+  { id: "eso", name: "The Elder Scrolls Online", dev: "ZeniMax Online Studios", year: 2014, platforms: ["Steam"], cat: "MMORPG", popularity: null, players: null, sales: null },
+  { id: "blackdesert", name: "Black Desert", dev: "Pearl Abyss", year: 2014, platforms: ["Steam","Pearl Abyss"], cat: "MMORPG", popularity: null, players: null, sales: null },
+  { id: "seaofthieves", name: "Sea of Thieves", dev: "Rare", year: 2018, platforms: ["Steam","Xbox"], cat: "Aksiyon macera", popularity: null, players: null, sales: null },
+  { id: "ets2", name: "Euro Truck Simulator 2", dev: "SCS Software", year: 2012, platforms: ["Steam"], cat: "Simülasyon", popularity: null, players: null, sales: null },
+  { id: "ats", name: "American Truck Simulator", dev: "SCS Software", year: 2016, platforms: ["Steam"], cat: "Simülasyon", popularity: null, players: null, sales: null },
+  { id: "satisfactory", name: "Satisfactory", dev: "Coffee Stain Studios", year: 2024, platforms: ["Steam","Epic Games"], cat: "Simülasyon", popularity: null, players: null, sales: null },
+  { id: "factorio", name: "Factorio", dev: "Wube Software", year: 2020, platforms: ["Steam"], cat: "Strateji", popularity: null, players: null, sales: null },
+  { id: "rimworld", name: "RimWorld", dev: "Ludeon Studios", year: 2018, platforms: ["Steam"], cat: "Simülasyon", popularity: null, players: null, sales: null },
+  { id: "phasmophobia", name: "Phasmophobia", dev: "Kinetic Games", year: 2020, platforms: ["Steam"], cat: "Korku", popularity: null, players: null, sales: null },
+  { id: "sonsoftheforest", name: "Sons of the Forest", dev: "Endnight Games", year: 2024, platforms: ["Steam"], cat: "Hayatta kalma", popularity: null, players: null, sales: null },
+  { id: "theforest", name: "The Forest", dev: "Endnight Games", year: 2018, platforms: ["Steam"], cat: "Hayatta kalma", popularity: null, players: null, sales: null },
+  { id: "cuphead", name: "Cuphead", dev: "Studio MDHR", year: 2017, platforms: ["Steam"], cat: "Platform", popularity: null, players: null, sales: null },
+  { id: "hollowknight", name: "Hollow Knight", dev: "Team Cherry", year: 2017, platforms: ["Steam","GOG"], cat: "Platform", popularity: null, players: null, sales: null },
+  { id: "re4remake", name: "Resident Evil 4", dev: "Capcom", year: 2023, platforms: ["Steam"], cat: "Hayatta kalma korku", popularity: null, players: null, sales: null },
+  { id: "dyinglight2", name: "Dying Light 2 Stay Human", dev: "Techland", year: 2022, platforms: ["Steam","Epic Games"], cat: "Aksiyon RPG", popularity: null, players: null, sales: null },
+  { id: "payday3", name: "PAYDAY 3", dev: "Starbreeze Studios", year: 2023, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null },
+  { id: "dayz", name: "DayZ", dev: "Bohemia Interactive", year: 2018, platforms: ["Steam"], cat: "Hayatta kalma", popularity: null, players: null, sales: null },
+  { id: "arma3", name: "Arma 3", dev: "Bohemia Interactive", year: 2013, platforms: ["Steam"], cat: "Simülasyon", popularity: null, players: null, sales: null },
 ];
 
 const PLATFORMS = ["Steam", "Epic Games", "Xbox", "Riot", "Battle.net", "EA", "Ubisoft", "Rockstar", "GOG", "itch.io"];
