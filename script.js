@@ -24,12 +24,12 @@ const GAMES = [
     downloads: null },
   { id: "elden", name: "Elden Ring", dev: "FromSoftware", year: 2022, platforms: ["Steam"], cat: "Aksiyon RPG",
     popularity: null, players: null,
-    downloads: { v: "25+ milyon kopya satış", n: 25000000, t: "official", src: "Bandai Namco / FromSoftware açıklaması", url: "", d: "2024" } },
+    downloads: { v: "25+ milyon kopya satışı", n: 25000000, t: "official", src: "Bandai Namco / FromSoftware açıklaması", url: "", d: "2024", scope: "Kopya satışıdır; indirme sayısı değildir." } },
   { id: "fortnite", name: "Fortnite", dev: "Epic Games", year: 2017, platforms: ["Epic Games"], cat: "Battle royale",
     popularity: null, players: null, downloads: null },
   { id: "minecraft", name: "Minecraft", dev: "Mojang Studios", year: 2011, platforms: ["Xbox"], cat: "Hayatta kalma / Sandbox",
     popularity: null, players: null,
-    downloads: { v: "300+ milyon kopya satış", n: 300000000, t: "official", src: "Mojang Studios / Xbox açıklaması", url: "https://www.minecraft.net", d: "Ekim 2023" } },
+    downloads: { v: "300+ milyon kopya satışı", n: 300000000, t: "official", src: "Mojang Studios / Xbox açıklaması", url: "https://www.minecraft.net", d: "Ekim 2023", scope: "Tüm Minecraft sürümleri için açıklanan satış; PC indirmesi değildir." } },
   { id: "valorant", name: "VALORANT", dev: "Riot Games", year: 2020, platforms: ["Riot"], cat: "Nişancı",
     popularity: null, players: null, downloads: null },
   { id: "lol", name: "League of Legends", dev: "Riot Games", year: 2009, platforms: ["Riot"], cat: "MOBA",
@@ -50,7 +50,7 @@ const GAMES = [
     popularity: null, players: null, downloads: null },
   { id: "cp77", name: "Cyberpunk 2077", dev: "CD PROJEKT RED", year: 2020, platforms: ["GOG", "Steam", "Epic Games"], cat: "Aksiyon RPG",
     popularity: null, players: null,
-    downloads: { v: "25+ milyon kopya satış", n: 25000000, t: "official", src: "CD PROJEKT RED açıklaması", url: "https://www.cyberpunk.net", d: "2023" } },
+    downloads: { v: "25+ milyon kopya satışı", n: 25000000, t: "official", src: "CD PROJEKT RED açıklaması", url: "https://www.cyberpunk.net", d: "2023", scope: "Kopya satışıdır; indirme sayısı değildir." } },
   { id: "celeste", name: "Celeste", dev: "Maddy Makes Games", year: 2018, platforms: ["itch.io", "Steam"], cat: "Platform",
     popularity: null, players: null, downloads: null }
 ];
@@ -62,7 +62,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 function statRow(label, s) {
   if (!s) return `<div class="stat none"><dt>${label}</dt><dd class="na">${NA}</dd></div>`;
   return `<div class="stat ${s.t}"><dt>${label} · <span class="${s.t}">${TYPES[s.t]}</span></dt>
-    <dd>${esc(s.v)}<br><small>${esc(s.src)}, ${esc(s.d)}</small></dd></div>`;
+    <dd>${esc(s.v)}<br><small>${esc(s.src)}, ${esc(s.d)}</small>${s.scope ? `<small class="scope">${esc(s.scope)}</small>` : ""}</dd></div>`;
 }
 
 function card(g) {
@@ -78,7 +78,7 @@ function detail(label, s) {
   const link = s.url ? `<p>Bağlantı: <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url)}</a></p>` : `<p>Doğrudan bağlantı eklenmedi.</p>`;
   return `<div class="d"><h4>${label}</h4><div class="val">${esc(s.v)}</div>
     <p><span class="badge ${s.t}">${TYPES[s.t]}</span></p>
-    <p>Kaynak: ${esc(s.src)}</p><p>Veri tarihi: ${esc(s.d)}</p>${link}</div>`;
+    <p>Kaynak: ${esc(s.src)}</p><p>Veri tarihi: ${esc(s.d)}</p>${s.scope ? `<p>${esc(s.scope)}</p>` : ""}${link}</div>`;
 }
 
 function openModal(id) {
