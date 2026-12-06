@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GameScope (BETA) – PC oyun istatistikleri</title>
+<title>GameScope (beta) – PC oyun istatistikleri</title>
 <meta name="description" content="PC mağazalarındaki oyunlar için kaynaklı istatistikler: resmî veri, bağımsız ölçüm ve tahmin ayrı gösterilir.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="logo" href="./">GameScope (BETA)</a>
+    <a class="logo" href="./">GameScope (beta)</a>
     <p class="tag">Kaynaklı PC oyun istatistikleri</p>
   </div>
 </header>
@@ -57,13 +57,13 @@
   </div>
 </div>
 <script>
-/* GameScope (BETA) – statik veri katmanı.
+/* GameScope (beta) – statik veri katmanı.
    Kurallar:
    - Her istatistik {v, n, t, src, url, d} taşır. t: "official" | "measured" | "estimate".
    - Bilinmeyen alan null kalır ve arayüzde "Veri bulunamadı" görünür. Rakam uydurmayın.
    - Yeni veri eklemek için ilgili oyunun players/sales/downloads/popularity alanını doldurun
      ve META.updated tarihini güncelleyin. */
-const META = { updated: "2026-12-06", note: "Araştırma güncellemesi: 13 oyunun Steam tüm zamanlar oyuncu zirvesi ve 3 oyunun toplam satış verisi kaynak ve tarihle eklendi. Canlı veri değildir; indirme verileri için doğrulanabilir kaynak bulunamadı." };
+const META = { updated: "2026-12-06", note: "6 Aralık 2026 araştırma kontrolü: SteamDB üzerinden doğrulanabilen 9 oyunun anlık Steam oyuncu sayısı yenilendi. Bu sayılar yalnızca Steam’i kapsar; 100 oyunun tüm metrik araştırması henüz tamamlanmadı. Satış ve indirme sayıları ayrı değerlendirilir; doğrulanamayan veriler boş bırakılır." };
 const NA = "Veri bulunamadı";
 const TYPES = {
   official: "Resmî veri",
@@ -74,7 +74,7 @@ const LABELS = { popularity: "Anlık oyuncu (Steam)", players: "Eşzamanlı oyun
 
 const GAMES = [
   { id: "cs2", name: "Counter-Strike 2", dev: "Valve", year: 2023, platforms: ["Steam"], cat: "Nişancı",
-    popularity: { v: "1,267,222 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 1267222, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026, 06:31", scope: "Steam'in 6 Aralık 2026 tarihli resmî anlık görüntüsüdür; diğer PC mağazalarını ve konsolları kapsamaz." },
+    popularity: { v: "1,143,752 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 1143752, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } ,
     players: { v: "1,862,531 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 1862531, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/730/charts/", d: "12 Nisan 2025" },
     sales: null },
   { id: "bg3", name: "Baldur's Gate 3", dev: "Larian Studios", year: 2023, platforms: ["Steam", "GOG"], cat: "RPG",
@@ -108,21 +108,21 @@ const GAMES = [
   { id: "rdr2", name: "Red Dead Redemption 2", dev: "Rockstar Games", year: 2018, platforms: ["Rockstar", "Steam", "Epic Games"], cat: "Aksiyon macera",
     popularity: { v: "101,542 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 101542, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026, 06:31", scope: "Steam'in 6 Aralık 2026 tarihli resmî anlık görüntüsüdür; diğer PC mağazalarını ve konsolları kapsamaz." }, players: { v: "105,033 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 105033, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1174180/charts/", d: "29 Kasım 2026" }, sales: { v: "82+ milyon kopya satışı", n: 82000000, t: "official", src: "Take-Two Interactive · yatırımcı sunumu", url: "https://ir.take2games.com/static-files/98e1567f-07f8-4e07-9444-2cd954cabe57", d: "2025", scope: "Küresel toplam satış; yalnızca PC veya indirme sayısı değildir." } },
   { id: "cp77", name: "Cyberpunk 2077", dev: "CD PROJEKT RED", year: 2020, platforms: ["GOG", "Steam", "Epic Games"], cat: "Aksiyon RPG",
-    popularity: { v: "97,955 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 97955, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026, 06:31", scope: "Steam'in 6 Aralık 2026 tarihli resmî anlık görüntüsüdür; diğer PC mağazalarını ve konsolları kapsamaz." }, players: { v: "1,054,388 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 1054388, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1091500/charts/", d: "10 Aralık 2020" },
+    popularity: { v: "77,618 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 77618, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } , players: { v: "1,054,388 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 1054388, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1091500/charts/", d: "10 Aralık 2020" },
     sales: { v: "40 milyon+ kopya satışı", n: 40000000, t: "official", src: "CD PROJEKT RED · resmî açıklama", url: "https://www.cdprojekt.com/en/media/news/cd-projekt-red-wraps-up-the-first-half-of-2026/", d: "2 Eylül 2026", scope: "Küresel toplam satış; PC indirmesi değildir." } },
   { id: "celeste", name: "Celeste", dev: "Maddy Makes Games", year: 2018, platforms: ["itch.io", "Steam"], cat: "Platform",
     popularity: null, players: null, sales: null },
 
   { id: "dota2", name: "Dota 2", dev: "Valve", year: 2013, platforms: ["Steam"], cat: "MOBA",
-    popularity: { v: "1,116,992 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 1116992, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026, 06:31", scope: "Steam'in 6 Aralık 2026 tarihli resmî anlık görüntüsüdür; diğer PC mağazalarını ve konsolları kapsamaz." }, players: { v: "1,295,114 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 1295114, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/570/charts/", d: "6 Mart 2016" }, sales: null },
+    popularity: { v: "947,260 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 947260, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } , players: { v: "1,295,114 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 1295114, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/570/charts/", d: "6 Mart 2016" }, sales: null },
   { id: "pubg", name: "PUBG: BATTLEGROUNDS", dev: "KRAFTON", year: 2017, platforms: ["Steam"], cat: "Battle royale",
-    popularity: { v: "798,701 anlık eşzamanlı oyuncu (yalnızca Steam)", n: 798701, t: "measured", src: "Steam · resmî oyuncu istatistikleri", url: "https://store.steampowered.com/stats/", d: "6 Aralık 2026, 06:31", scope: "Steam'in 6 Aralık 2026 tarihli resmî anlık görüntüsüdür; diğer PC mağazalarını ve konsolları kapsamaz." }, players: { v: "3,257,248 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 3257248, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/578080/charts/", d: "13 Ocak 2018" }, sales: null },
+    popularity: { v: "511,415 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 511415, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } , players: { v: "3,257,248 (tüm zamanların Steam zirvesi; anlık sayı değildir)", n: 3257248, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/578080/charts/", d: "13 Ocak 2018" }, sales: null },
   { id: "palworld", name: "Palworld", dev: "Pocketpair", year: 2024, platforms: ["Steam", "Xbox"], cat: "Hayatta kalma / Sandbox",
-    popularity: null, players: { v: "2.101.867 (tüm zamanların Steam zirvesi)", n: 2101867, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1623730/charts/", d: "27 Ocak 2024" }, sales: null },
+    popularity: { v: "37,361 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 37361, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } , players: { v: "2.101.867 (tüm zamanların Steam zirvesi)", n: 2101867, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1623730/charts/", d: "27 Ocak 2024" }, sales: null },
   { id: "mhwilds", name: "Monster Hunter Wilds", dev: "CAPCOM", year: 2025, platforms: ["Steam"], cat: "Aksiyon RPG",
-    popularity: null, players: { v: "1.384.608 (tüm zamanların Steam zirvesi)", n: 1384608, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/2246340/charts/", d: "1 Mart 2025" }, sales: null },
+    popularity: { v: "24,289 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 24289, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } , players: { v: "1.384.608 (tüm zamanların Steam zirvesi)", n: 1384608, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/2246340/charts/", d: "1 Mart 2025" }, sales: null },
   { id: "lostark", name: "Lost Ark", dev: "Smilegate RPG", year: 2022, platforms: ["Steam"], cat: "RPG",
-    popularity: null, players: { v: "1.325.305 (tüm zamanların Steam zirvesi)", n: 1325305, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1599340/charts/", d: "12 Şubat 2022" }, sales: null },
+    popularity: { v: "4,457 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 4457, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } , players: { v: "1.325.305 (tüm zamanların Steam zirvesi)", n: 1325305, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1599340/charts/", d: "12 Şubat 2022" }, sales: null },
   { id: "newworld", name: "New World: Aeternum", dev: "Amazon Games", year: 2021, platforms: ["Steam"], cat: "RPG",
     popularity: null, players: { v: "913.634 (tüm zamanların Steam zirvesi)", n: 913634, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/1063730/charts/", d: "3 Ekim 2021" }, sales: null },
   { id: "bf6", name: "Battlefield 6", dev: "Battlefield Studios", year: 2025, platforms: ["Steam", "EA"], cat: "Nişancı",
@@ -132,7 +132,7 @@ const GAMES = [
   { id: "marvelrivals", name: "Marvel Rivals", dev: "NetEase Games", year: 2024, platforms: ["Steam"], cat: "Nişancı",
     popularity: null, players: { v: "644.269 (tüm zamanların Steam zirvesi)", n: 644269, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/2767030/charts/", d: "11 Ocak 2025" }, sales: null },
   { id: "bmw", name: "Black Myth: Wukong", dev: "Game Science", year: 2024, platforms: ["Steam", "Epic Games"], cat: "Aksiyon RPG",
-    popularity: null, players: { v: "2.415.714 (tüm zamanların Steam zirvesi)", n: 2415714, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/2358720/charts/", d: "22 Ağustos 2024" }, sales: null },
+    popularity: { v: "10,616 anlık eşzamanlı oyuncu (yalnızca Steam; SteamDB kontrolü)", n: 10616, t: "measured", src: "SteamDB · Steam oyuncu grafiği", url: "https://steamdb.info/charts/", d: "6 Aralık 2026 (kontrol)", scope: "SteamDB'de görülen anlık Steam oyuncu sayısıdır; diğer PC mağazaları ve konsollar dahil değildir." } , players: { v: "2.415.714 (tüm zamanların Steam zirvesi)", n: 2415714, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/2358720/charts/", d: "22 Ağustos 2024" }, sales: null },
   { id: "hogwarts", name: "Hogwarts Legacy", dev: "Avalanche Software", year: 2023, platforms: ["Steam", "Epic Games"], cat: "Aksiyon RPG",
     popularity: null, players: { v: "879.308 (tüm zamanların Steam zirvesi)", n: 879308, t: "measured", src: "SteamDB · yalnızca Steam", url: "https://steamdb.info/app/990080/charts/", d: "12 Şubat 2023" }, sales: null },
   { id: "phantomzero", name: "Phantom Blade Zero", dev: "S-GAME", year: 2026, platforms: ["Steam"], cat: "Aksiyon RPG",
