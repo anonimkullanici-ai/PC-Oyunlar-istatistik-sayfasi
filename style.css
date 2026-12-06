@@ -54,3 +54,8 @@ input,select{background:var(--bg);color:var(--text);border:1px solid var(--line)
 .d p{margin:2px 0;font-size:.85rem;color:var(--mute)}
 .d a{color:var(--official)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.data-warning{margin:0 0 16px;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--mute);font-size:.82rem}
+.stat small{display:inline-block;margin-top:3px}
+.stat .scope{display:block;color:var(--mute);font-size:.74rem;font-weight:400}
+button.card:focus-visible{outline-offset:3px}
