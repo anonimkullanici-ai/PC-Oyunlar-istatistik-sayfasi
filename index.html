@@ -64,7 +64,7 @@
    - Bilinmeyen alan null kalır ve arayüzde "Veri bulunamadı" görünür. Rakam uydurmayın.
    - Yeni veri eklemek için ilgili oyunun players/sales/downloads/popularity alanını doldurun
      ve META.updated tarihini güncelleyin. */
-const META = { updated: "2026-12-07", note: "7 Aralık 2026 oyun listesi genişletmesi: 100 yeni PC oyunu eklendi. Yeni oyunlar için doğrulanabilir satış, indirme, eşzamanlı oyuncu ve sahiplik verisi henüz eklenmedi; bu alanlar Veri bulunamadı olarak gösterilir. Rakam uydurulmadı." };
+const META = { updated: "2026-12-07", note: "7 Aralık 2026 oyun listesi genişletmesi: 100 yeni PC oyunu listesi korunarak 8 oyun Battlefield ve EA SPORTS FC serilerinden oyunlarla değiştirildi. Yeni kayıtların doğrulanabilir satış, indirme, eşzamanlı oyuncu ve sahiplik verisi eklenene kadar Veri bulunamadı gösterilir." };
 const NA = "Veri bulunamadı";
 const TYPES = {
   official: "Resmî veri",
@@ -259,9 +259,9 @@ const GAMES = [
   { id: "princeofpersia", name: "Prince of Persia: The Lost Crown", dev: "Ubisoft Montpellier", year: 2024, platforms: ["Ubisoft","Steam"], cat: "Platform", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "anno1800", name: "Anno 1800", dev: "Ubisoft Mainz", year: 2019, platforms: ["Ubisoft"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "anno117", name: "Anno 117: Pax Romana", dev: "Ubisoft Mainz", year: 2025, platforms: ["Ubisoft"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "settlers", name: "The Settlers: New Allies", dev: "Ubisoft Düsseldorf", year: 2023, platforms: ["Ubisoft"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "bf3", name: "Battlefield 3", dev: "DICE", year: 2011, platforms: ["EA", "Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "trackmania", name: "Trackmania", dev: "Ubisoft Nadeo", year: 2020, platforms: ["Ubisoft"], cat: "Yarış", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "steep", name: "Steep", dev: "Ubisoft Annecy", year: 2016, platforms: ["Ubisoft"], cat: "Spor", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "bf4", name: "Battlefield 4", dev: "DICE", year: 2013, platforms: ["EA", "Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "ridersrepublic", name: "Riders Republic", dev: "Ubisoft Annecy", year: 2021, platforms: ["Ubisoft"], cat: "Spor", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "crew2", name: "The Crew 2", dev: "Ivory Tower", year: 2018, platforms: ["Ubisoft"], cat: "Yarış", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "motorfest", name: "The Crew Motorfest", dev: "Ivory Tower", year: 2023, platforms: ["Ubisoft"], cat: "Yarış", popularity: null, players: null, sales: null, downloads: null, owners: null },
@@ -271,10 +271,10 @@ const GAMES = [
   { id: "f122", name: "F1 22", dev: "Codemasters", year: 2022, platforms: ["Steam","EA"], cat: "Yarış", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "f123", name: "F1 23", dev: "Codemasters", year: 2023, platforms: ["Steam","EA"], cat: "Yarış", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "f124", name: "F1 24", dev: "Codemasters", year: 2024, platforms: ["Steam","EA"], cat: "Yarış", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "wrcgenerations", name: "WRC Generations", dev: "KT Racing", year: 2022, platforms: ["Steam"], cat: "Yarış", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "bfv", name: "Battlefield V", dev: "DICE", year: 2018, platforms: ["EA", "Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "assetto", name: "Assetto Corsa", dev: "Kunos Simulazioni", year: 2014, platforms: ["Steam"], cat: "Yarış / Simülasyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "competizione", name: "Assetto Corsa Competizione", dev: "Kunos Simulazioni", year: 2019, platforms: ["Steam"], cat: "Yarış / Simülasyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "iracing", name: "iRacing", dev: "iRacing.com Motorsport Simulations", year: 2008, platforms: ["iRacing"], cat: "Yarış / Simülasyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "bf1", name: "Battlefield 1", dev: "DICE", year: 2016, platforms: ["EA", "Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "farming22", name: "Farming Simulator 22", dev: "GIANTS Software", year: 2021, platforms: ["Steam"], cat: "Simülasyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "farming25", name: "Farming Simulator 25", dev: "GIANTS Software", year: 2024, platforms: ["Steam"], cat: "Simülasyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "snowrunner", name: "SnowRunner", dev: "Saber Interactive", year: 2021, platforms: ["Steam","Epic Games"], cat: "Simülasyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
@@ -296,7 +296,7 @@ const GAMES = [
   { id: "aoe3de", name: "Age of Empires III: Definitive Edition", dev: "Tantalus Media", year: 2020, platforms: ["Steam","Xbox"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "ageofmythology", name: "Age of Mythology: Retold", dev: "World's Edge", year: 2024, platforms: ["Steam","Xbox"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "companyofheroes3", name: "Company of Heroes 3", dev: "Relic Entertainment", year: 2023, platforms: ["Steam"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "menofwar2", name: "Men of War II", dev: "Best Way", year: 2024, platforms: ["Steam"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "fc24", name: "EA SPORTS FC 24", dev: "EA Vancouver / EA Romania", year: 2023, platforms: ["EA", "Steam"], cat: "Spor", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "totalwarwarhammer3", name: "Total War: WARHAMMER III", dev: "Creative Assembly", year: 2022, platforms: ["Steam"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "totalwarrome2", name: "Total War: ROME II", dev: "Creative Assembly", year: 2013, platforms: ["Steam"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "totalwar3k", name: "Total War: THREE KINGDOMS", dev: "Creative Assembly", year: 2019, platforms: ["Steam"], cat: "Strateji", popularity: null, players: null, sales: null, downloads: null, owners: null },
@@ -319,14 +319,14 @@ const GAMES = [
   { id: "grim dawn", name: "Grim Dawn", dev: "Crate Entertainment", year: 2016, platforms: ["Steam"], cat: "Aksiyon RPG", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "last epoch", name: "Last Epoch", dev: "Eleventh Hour Games", year: 2024, platforms: ["Steam"], cat: "Aksiyon RPG", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "torchlight2", name: "Torchlight II", dev: "Runic Games", year: 2012, platforms: ["Steam"], cat: "Aksiyon RPG", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "wolcen", name: "Wolcen: Lords of Mayhem", dev: "WOLCEN Studio", year: 2020, platforms: ["Steam"], cat: "Aksiyon RPG", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "bf2042", name: "Battlefield 2042", dev: "DICE", year: 2021, platforms: ["EA", "Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "remnant2", name: "Remnant II", dev: "Gunfire Games", year: 2023, platforms: ["Steam"], cat: "Aksiyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "outriders", name: "OUTRIDERS", dev: "People Can Fly", year: 2021, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "bfhardline", name: "Battlefield Hardline", dev: "Visceral Games", year: 2015, platforms: ["EA", "Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "warhammerdarktide", name: "Warhammer 40,000: Darktide", dev: "Fatshark", year: 2022, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "vermintide2", name: "Warhammer: Vermintide 2", dev: "Fatshark", year: 2018, platforms: ["Steam"], cat: "Aksiyon", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "payday2", name: "PAYDAY 2", dev: "OVERKILL Software", year: 2013, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "left4dead2", name: "Left 4 Dead 2", dev: "Valve", year: 2009, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
-  { id: "back4blood", name: "Back 4 Blood", dev: "Turtle Rock Studios", year: 2021, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
+  { id: "fc25", name: "EA SPORTS FC 25", dev: "EA Vancouver / EA Romania", year: 2024, platforms: ["EA", "Steam"], cat: "Spor", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "worldwarz", name: "World War Z", dev: "Saber Interactive", year: 2021, platforms: ["Steam","Epic Games"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "insurgencysandstorm", name: "Insurgency: Sandstorm", dev: "New World Interactive", year: 2018, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
   { id: "readyornot", name: "Ready or Not", dev: "VOID Interactive", year: 2023, platforms: ["Steam"], cat: "Nişancı", popularity: null, players: null, sales: null, downloads: null, owners: null },
